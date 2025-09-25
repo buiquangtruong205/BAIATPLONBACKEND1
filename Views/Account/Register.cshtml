@@ -1,0 +1,87 @@
+﻿@model QuanLyBanPhuKienDienThoai.Models.KhachHang
+
+@{
+    ViewData["Title"] = "Đăng ký tài khoản";
+}
+<style>
+    form {
+        background-color: #fff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+        form .form-label {
+            font-weight: 600;
+            color: #333;
+        }
+
+        form .form-control {
+            border-radius: 8px;
+        }
+
+        form .btn-primary {
+            background-color: #007bff;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+            form .btn-primary:hover {
+                background-color: #0056b3;
+            }
+
+    .text-danger {
+        font-size: 0.9rem;
+    }
+
+</style>
+<h2 class="text-center mb-4">Đăng ký tài khoản</h2>
+
+<form asp-action="Register" method="post" class="mx-auto" style="max-width: 500px;">
+    <div class="form-group mb-3">
+        <label asp-for="TenDangNhap" class="form-label"></label>
+        <input asp-for="TenDangNhap" class="form-control" />
+        <span asp-validation-for="TenDangNhap" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="MatKhau" class="form-label"></label>
+        <input asp-for="MatKhau" type="password" class="form-control" />
+        <span asp-validation-for="MatKhau" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="HoTen" class="form-label"></label>
+        <input asp-for="HoTen" class="form-control" />
+        <span asp-validation-for="HoTen" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="SoDienThoai" class="form-label"></label>
+        <input asp-for="SoDienThoai" class="form-control" />
+        <span asp-validation-for="SoDienThoai" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="DiaChi" class="form-label"></label>
+        <input asp-for="DiaChi" class="form-control" />
+        <span asp-validation-for="DiaChi" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">Đăng ký</button>
+    <p>Đã có tài khoản<a asp-action="Login">Login</a></p>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

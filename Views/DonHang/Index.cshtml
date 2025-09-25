@@ -1,0 +1,87 @@
+﻿@model List<QuanLyBanPhuKienDienThoai.Models.DonHang>
+@{
+    ViewData["Title"] = "Đơn hàng của tôi";
+    var daHoanThanh = Model.Where(d => d.TinhTrang == "Đã hoàn thành").ToList();
+    var chuaHoanThanh = Model.Where(d => d.TinhTrang != "Đã hoàn thành").ToList();
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info text-center">Hiện tại bạn chưa có đơn hàng nào.</div>
+}
+else
+{
+    <!-- Tabs -->
+    <ul class="nav nav-tabs mb-3" id="donHangTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="processing-tab" data-bs-toggle="tab" data-bs-target="#processing" type="button" role="tab">
+                Đơn hàng đang xử lý
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="completed-tab" data-bs-toggle="tab" data-bs-target="#completed" type="button" role="tab">
+                Đơn hàng đã hoàn thành
+            </button>
+        </li>
+    </ul>
+
+    <!-- Tab content -->
+    <div class="tab-content" id="donHangTabContent">
+        <!-- Tab 1: Đơn đang xử lý -->
+        <div class="tab-pane fade show active" id="processing" role="tabpanel">
+            @if (!chuaHoanThanh.Any())
+            {
+                <div class="text-muted">Không có đơn hàng nào đang xử lý.</div>
+            }
+            else
+            {
+                <div class="row row-cols-1 row-cols-md-2 g-3">
+                    @foreach (var dh in chuaHoanThanh)
+                    {
+                        <div class="col">
+                            <div class="card shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title">🧾 Mã đơn: @dh.MaDh</h5>
+                                    <p><strong>Ngày đặt:</strong> @dh.NgayDat.ToString("dd/MM/yyyy HH:mm")</p>
+                                    <p><strong>Tổng tiền:</strong> <span class="text-danger">@dh.TongTien.ToString("N0") ₫</span></p>
+                                    <p><strong>Trạng thái:</strong> <span class="badge bg-warning text-dark">@dh.TinhTrang</span></p>
+                                    <form asp-action="XacNhanDaNhanHang" asp-controller="DonHang" method="post" onsubmit="return confirm('Bạn chắc chắn đã nhận hàng?');">
+                                        <input type="hidden" name="maDh" value="@dh.MaDh" />
+                                        <button type="submit" class="btn btn-success btn-sm mt-2">
+                                            <i class="fa fa-check me-1"></i>Xác nhận đã nhận hàng
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="tab-pane fade" id="completed" role="tabpanel">
+            @if (!daHoanThanh.Any())
+            {
+                <div class="text-muted">Không có đơn hàng nào đã hoàn thành.</div>
+            }
+            else
+            {
+                <div class="row row-cols-1 row-cols-md-2 g-3">
+                    @foreach (var dh in daHoanThanh)
+                    {
+                        <div class="col">
+                            <div class="card border-success shadow-sm">
+                                <div class="card-body">
+                                    <h5 class="card-title">🧾 Mã đơn: @dh.MaDh</h5>
+                                    <p><strong>Ngày đặt:</strong> @dh.NgayDat.ToString("dd/MM/yyyy HH:mm")</p>
+                                    <p><strong>Tổng tiền:</strong> <span class="text-danger">@dh.TongTien.ToString("N0") ₫</span></p>
+                                    <p><strong>Trạng thái:</strong> <span class="badge bg-success">Đã hoàn thành</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+}

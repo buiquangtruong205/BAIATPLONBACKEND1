@@ -1,0 +1,116 @@
+﻿@{
+    ViewData["Title"] = "Thống kê tổng quan";
+}
+
+<!-- CDN Bootstrap & Icon -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+<style>
+    .stat-card {
+        border-radius: 1.25rem;
+        padding: 1.5rem;
+        color: #fff;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        transition: transform 0.3s ease;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+    .bg-gradient-blue {
+        background: linear-gradient(135deg, #3b8d99, #6b6b83);
+    }
+
+    .bg-gradient-green {
+        background: linear-gradient(135deg, #56ab2f, #a8e063);
+    }
+
+    .bg-gradient-orange {
+        background: linear-gradient(135deg, #f2994a, #f2c94c);
+    }
+
+    .bg-gradient-purple {
+        background: linear-gradient(135deg, #8e44ad, #c0392b);
+    }
+
+    .stat-icon {
+        font-size: 2rem;
+        margin-right: 1rem;
+    }
+
+    .stat-value {
+        font-size: 1.75rem;
+        font-weight: bold;
+    }
+
+    .stat-title {
+        font-size: 1rem;
+        opacity: 0.85;
+    }
+</style>
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-center text-uppercase fw-bold">Thống kê tổng quan</h2>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="stat-card bg-gradient-blue d-flex align-items-center">
+                <i class="bi bi-bag-check stat-icon"></i>
+                <div>
+                    <div class="stat-value">@ViewBag.TongDonHang</div>
+                    <div class="stat-title">Tổng đơn hàng</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="stat-card bg-gradient-green d-flex align-items-center">
+                <i class="bi bi-currency-dollar stat-icon"></i>
+                <div>
+                    <div class="stat-value">@ViewBag.TongDoanhThu.ToString("N0") VNĐ</div>
+                    <div class="stat-title">Tổng doanh thu</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="stat-card bg-gradient-orange d-flex align-items-center">
+                <i class="bi bi-calendar2-week stat-icon"></i>
+                <div>
+                    <div class="stat-value">@ViewBag.DoanhThuThang.ToString("N0") VNĐ</div>
+                    <div class="stat-title">Doanh thu tháng này</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="stat-card bg-gradient-purple d-flex align-items-center">
+                <i class="bi bi-people stat-icon"></i>
+                <div>
+                    <div class="stat-value">@ViewBag.TongKhachHang</div>
+                    <div class="stat-title">Tổng khách hàng</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row mt-5">
+        <div class="col-12">
+            @if (ViewBag.SanPhamBanChay != null)
+            {
+                <div class="alert alert-info text-center fs-5">
+                    <i class="bi bi-star-fill text-warning"></i>
+                    Sản phẩm bán chạy nhất: <strong>@ViewBag.SanPhamBanChay.TenSp</strong> –
+                    <span class="text-muted">Đã bán:</span>
+                    <strong>@ViewBag.SanPhamBanChay.TongSoLuong</strong> sản phẩm
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-secondary text-center">
+                    Chưa có dữ liệu về sản phẩm bán chạy.
+                </div>
+            }
+        </div>
+    </div>
+</div>

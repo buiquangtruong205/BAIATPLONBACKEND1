@@ -1,0 +1,40 @@
+﻿@model List<QuanLyBanPhuKienDienThoai.Models.KhachHang>
+
+@{
+    ViewData["Title"] = "Danh sách khách hàng";
+    Layout = "~/Areas/QuanLy/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mb-4 text-primary fw-bold">
+    <i class="bi bi-people-fill"></i> @ViewData["Title"]
+</h2>
+
+<div class="table-responsive rounded shadow-sm">
+    <table class="table table-striped table-hover table-bordered align-middle text-center">
+        <thead class="table-primary text-dark">
+            <tr class="align-middle">
+                <th><i class="bi bi-person-badge-fill"></i> Mã KH</th>
+                <th><i class="bi bi-person-fill"></i> Họ tên</th>
+                <th><i class="bi bi-geo-alt-fill"></i> Địa chỉ</th>
+                <th><i class="bi bi-envelope-fill"></i> Email</th>
+                <th><i class="bi bi-telephone-fill"></i> Điện thoại</th>
+                <th><i class="bi bi-calendar-check-fill"></i> Ngày đăng ký</th>
+                <th><i class="bi bi-person-circle"></i> Tài khoản</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">@item.MaKh</td>
+                    <td>@item.HoTen</td>
+                    <td>@item.DiaChi</td>
+                    <td>@item.Email</td>
+                    <td>@item.SoDienThoai</td>
+                    <td>@item.NgayDangKy</td>
+                    <td>@item.TenDangNhap</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

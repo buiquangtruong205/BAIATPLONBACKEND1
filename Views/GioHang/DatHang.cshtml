@@ -1,0 +1,190 @@
+﻿@using Newtonsoft.Json
+@{
+    ViewData["Title"] = "Đặt hàng";
+    var gioHang = ViewBag.GioHang as List<QuanLyBanPhuKienDienThoai.Models.GioHangItem>;
+    var tongTien = (decimal)ViewBag.TongTien;
+}
+
+<div class="container py-5">
+    <div class="card shadow-lg rounded-4 p-4">
+        <h2 class="mb-4 text-primary fw-bold">Thông tin đặt hàng</h2>
+
+        <form asp-action="DatHang" method="post" onsubmit="return ganDiaChiDayDu()">
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <label class="form-label">Họ tên người nhận</label>
+                    <input name="tenNguoiNhan" class="form-control shadow-sm" required />
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label">Số điện thoại</label>
+                    <input name="sdtNguoiNhan" class="form-control shadow-sm" required />
+                </div>
+            </div>
+
+            <label class="form-label">Địa chỉ nhận hàng</label>
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <select id="tinh" class="form-select shadow-sm" required>
+                        <option value="">Chọn Tỉnh/Thành phố</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <select id="huyen" class="form-select shadow-sm" required>
+                        <option value="">Chọn Quận/Huyện</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <select id="xa" class="form-select shadow-sm" required>
+                        <option value="">Chọn Xã/Phường</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <input type="text" id="diaChiCuThe" class="form-control shadow-sm" placeholder="Số nhà, tên đường..." required />
+                <input type="hidden" name="diaChiNhan" id="diaChiNhanHidden" />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Mã giảm giá (nếu có)</label>
+                <select name="maGiamGia" class="form-select shadow-sm" id="maGiamGiaSelect">
+                    <option value="">-- Không dùng --</option>
+                    @if (ViewBag.DanhSachMaGiamGia != null)
+                    {
+                        foreach (var item in ViewBag.DanhSachMaGiamGia)
+                        {
+                            <option value="@item.MaGiamGia">@item.Ten</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <h4 class="mt-4 mb-3 text-success">Chi tiết giỏ hàng</h4>
+            <div class="table-responsive rounded">
+                <table class="table table-hover align-middle shadow-sm">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Sản phẩm</th>
+                            <th class="text-center">Số lượng</th>
+                            <th class="text-end">Giá</th>
+                            <th class="text-end">Thành tiền</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in gioHang)
+                        {
+                            <tr>
+                                <td>@item.TenSp</td>
+                                <td class="text-center">@item.SoLuong</td>
+                                <td class="text-end">@item.Gia.ToString("N0") VNĐ</td>
+                                <td class="text-end">@item.ThanhTien.ToString("N0") VNĐ</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="text-end mt-3">
+                <p><strong>Tạm tính:</strong> @tongTien.ToString("N0") VNĐ</p>
+                <p><strong>Giảm giá:</strong> <span id="giamGiaSoTien" class="text-danger">0 VNĐ</span></p>
+                <p class="fw-bold fs-5 text-primary">Tổng thanh toán: <span id="tongSauGiam">@tongTien.ToString("N0") VNĐ</span></p>
+            </div>
+
+            <div class="mb-4">
+                <label class="form-label">Phương thức thanh toán</label>
+                <select name="phuongThucThanhToan" class="form-select shadow-sm" required>
+                    <option value="">-- Chọn phương thức --</option>
+                    <option value="COD">Thanh toán khi nhận hàng (COD)</option>
+                    <option value="Momo">Ví Momo</option>
+                    <option value="ChuyenKhoan">Chuyển khoản ngân hàng</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-success px-4 py-2 rounded-pill shadow-sm">Đặt hàng ngay</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const diaChiDataUrl = "https://provinces.open-api.vn/api/?depth=3";
+
+        fetch(diaChiDataUrl)
+            .then(res => res.json())
+            .then(data => {
+                data.forEach(tinh => {
+                    const option = new Option(tinh.name, tinh.code);
+                    document.getElementById('tinh').add(option);
+                });
+
+                document.getElementById('tinh').onchange = function () {
+                    const tinhSelected = data.find(t => t.code == this.value);
+                    const huyenSelect = document.getElementById('huyen');
+                    huyenSelect.innerHTML = '<option value="">Chọn Quận/Huyện</option>';
+                    document.getElementById('xa').innerHTML = '<option value="">Chọn Xã/Phường</option>';
+                    tinhSelected.districts.forEach(h => {
+                        const option = new Option(h.name, h.code);
+                        huyenSelect.add(option);
+                    });
+
+                    huyenSelect.onchange = function () {
+                        const huyenSelected = tinhSelected.districts.find(h => h.code == this.value);
+                        const xaSelect = document.getElementById('xa');
+                        xaSelect.innerHTML = '<option value="">Chọn Xã/Phường</option>';
+                        huyenSelected.wards.forEach(xa => {
+                            const option = new Option(xa.name, xa.name);
+                            xaSelect.add(option);
+                        });
+                    };
+                };
+            });
+
+        function ganDiaChiDayDu() {
+            const tinh = document.getElementById('tinh');
+            const huyen = document.getElementById('huyen');
+            const xa = document.getElementById('xa');
+            const cuThe = document.getElementById('diaChiCuThe');
+            const diaChiHidden = document.getElementById('diaChiNhanHidden');
+
+            if (!tinh.value || !huyen.value || !xa.value || !cuThe.value) {
+                alert("Vui lòng nhập đầy đủ địa chỉ.");
+                return false;
+            }
+
+            diaChiHidden.value = `${cuThe.value}, ${xa.options[xa.selectedIndex].text}, ${huyen.options[huyen.selectedIndex].text}, ${tinh.options[tinh.selectedIndex].text}`;
+            return true;
+        }
+
+        const tongTienGoc = @tongTien;
+        const giamGiaList = @Html.Raw(JsonConvert.SerializeObject(ViewBag.DanhSachMaGiamGia ?? new List<object>()));
+
+        document.getElementById("maGiamGiaSelect").addEventListener("change", function () {
+            const selectedValue = this.value;
+            const giamGia = giamGiaList.find(x => x.MaGiamGia === selectedValue);
+            let soTienGiam = 0;
+            let tongThanhToan = tongTienGoc;
+
+            if (giamGia) {
+                fetch(`/api/MaGiamGia/ChiTiet/${giamGia.MaGiamGia}`)
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data) {
+                            if (data.loaiGiamGia.toLowerCase() === "phantram") {
+                                soTienGiam = tongTienGoc * data.giaTriGiam / 100;
+                            } else {
+                                soTienGiam = data.giaTriGiam;
+                            }
+                            if (soTienGiam > tongTienGoc) soTienGiam = tongTienGoc;
+                            tongThanhToan = tongTienGoc - soTienGiam;
+
+                            document.getElementById("giamGiaSoTien").innerText = soTienGiam.toLocaleString() + " VNĐ";
+                            document.getElementById("tongSauGiam").innerText = tongThanhToan.toLocaleString() + " VNĐ";
+                        }
+                    });
+            } else {
+                document.getElementById("giamGiaSoTien").innerText = "0 VNĐ";
+                document.getElementById("tongSauGiam").innerText = tongTienGoc.toLocaleString() + " VNĐ";
+            }
+        });
+    </script>
+}

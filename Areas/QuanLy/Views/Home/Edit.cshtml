@@ -1,0 +1,106 @@
+﻿@model QuanLyBanPhuKienDienThoai.Models.SanPham
+
+@{
+    ViewData["Title"] = "Sửa sản phẩm";
+    Layout = "~/Areas/QuanLy/Views/Shared/_Layout.cshtml";
+    var loaiList = ViewBag.LoaiSanPham as List<QuanLyBanPhuKienDienThoai.Models.LoaiSanPham>;
+    var thuongHieuList = ViewBag.ThuongHieu as List<QuanLyBanPhuKienDienThoai.Models.ThuongHieu>;
+}
+    @if (ViewBag.Errors != null)
+    {
+        <div class="alert alert-danger">
+            <ul>
+                @foreach (var item in ViewBag.Errors)
+                {
+                    foreach (var err in item.Errors)
+                    {
+                        <li><strong>@item.Field:</strong> @err</li>
+                    }
+                }
+            </ul>
+        </div>
+    }
+
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="MaSp" />
+
+    <div class="mb-3">
+        <label asp-for="TenSp" class="form-label"></label>
+        <input asp-for="TenSp" class="form-control" />
+        <span asp-validation-for="TenSp" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="MoTa" class="form-label"></label>
+        <textarea asp-for="MoTa" class="form-control"></textarea>
+        <span asp-validation-for="MoTa" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Gia" class="form-label"></label>
+        <input asp-for="Gia" class="form-control" />
+        <span asp-validation-for="Gia" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="SoLuongTon" class="form-label"></label>
+        <input asp-for="SoLuongTon" class="form-control" />
+        <span asp-validation-for="SoLuongTon" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="MaLoai" class="form-label">Loại sản phẩm</label>
+        <select asp-for="MaLoai" class="form-select">
+            @foreach (var loai in loaiList)
+            {
+                <option value="@loai.MaLoai" selected="@(Model.MaLoai == loai.MaLoai ? "selected" : null)">
+                    @loai.TenLoai
+                </option>
+            }
+        </select>
+        <span asp-validation-for="MaLoai" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="MaThuongHieu" class="form-label">Thương hiệu</label>
+        <select asp-for="MaThuongHieu" class="form-select">
+            <option value="">-- Không chọn --</option>
+            @foreach (var th in thuongHieuList)
+            {
+                <option value="@th.MaThuongHieu" selected="@(Model.MaThuongHieu == th.MaThuongHieu ? "selected" : null)">
+                    @th.TenThuongHieu
+                </option>
+            }
+        </select>
+        <span asp-validation-for="MaThuongHieu" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Ảnh đại diện</label>
+        @if (!string.IsNullOrEmpty(Model.AnhDaiDien))
+        {
+            <div class="mb-2">
+                <img src="@Model.AnhDaiDien" alt="Ảnh sản phẩm" style="max-width: 150px;" />
+            </div>
+        }
+        <input type="file" name="AnhMoi" class="form-control" />
+        <input type="hidden" asp-for="AnhDaiDien" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TrangThai" class="form-label"></label>
+        <select asp-for="TrangThai" class="form-select">
+            <option value="true" selected="@(Model.TrangThai == true ? "selected" : null)">Hiển thị</option>
+            <option value="false" selected="@(Model.TrangThai == false ? "selected" : null)">Ẩn</option>
+        </select>
+        <span asp-validation-for="TrangThai" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Lưu</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

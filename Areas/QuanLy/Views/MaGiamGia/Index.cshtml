@@ -1,0 +1,76 @@
+﻿@model List<QuanLyBanPhuKienDienThoai.Models.MaGiamGium>
+
+@{
+    ViewData["Title"] = "Danh sách mã giảm giá";
+}
+
+<h2 class="text-primary mb-4">
+    <i class="fa fa-ticket-alt me-2"></i>@ViewData["Title"]
+</h2>
+
+<div class="mb-3 d-flex justify-content-between align-items-center">
+    <a asp-action="Create" class="btn btn-success shadow-sm">
+        <i class="fa fa-plus-circle me-1"></i> Thêm mã giảm giá
+    </a>
+</div>
+
+<div class="table-responsive shadow rounded-3 border border-light-subtle">
+    <table class="table table-bordered table-hover align-middle text-center mb-0">
+        <thead style="background-color: #e0f7fa;" class="text-primary fw-semibold">
+            <tr>
+                <th>Mã</th>
+                <th>Tên mã</th>
+                <th>Loại</th>
+                <th>Giá trị</th>
+                <th>Điều kiện</th>
+                <th>Số lượng</th>
+                <th>Hiệu lực</th>
+                <th>Thao tác</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="fw-bold">@item.MaGiamGia</td>
+                    <td>@item.TenMaGiamGia</td>
+                    <td>
+                        <span class="badge bg-info-subtle text-dark fw-semibold">
+                            @(item.LoaiGiamGia == "PhanTram" ? "Phần trăm" : "Tiền mặt")
+                        </span>
+                    </td>
+                    <td class="text-danger fw-semibold">
+                        @item.GiaTriGiam.ToString("N0") @(item.LoaiGiamGia == "PhanTram" ? "%" : "VNĐ")
+                    </td>
+                    <td>
+                        @(item.DieuKienToiThieu.HasValue
+                                            ? item.DieuKienToiThieu.Value.ToString("N0") + " VNĐ"
+                                            : "<i>Không</i>")
+                                                         </td>
+                                                         <td>
+                        @(item.SoLuongConLai.HasValue
+                                            ? item.SoLuongConLai.Value.ToString()
+                                            : "<i>Không giới hạn</i>")
+                </td>
+                <td>
+                    <span class="badge bg-light text-dark">
+                        @item.NgayBatDau.ToString("dd/MM/yyyy") - @item.NgayKetThuc.ToString("dd/MM/yyyy")
+                    </span>
+                </td>
+                <td>
+                    <div class="btn-group" role="group">
+                        <a asp-action="Edit" asp-route-id="@item.MaGiamGia" class="btn btn-sm btn-warning">
+                            <i class="fa fa-edit"></i>
+                        </a>
+                        <a asp-action="Delete" asp-route-id="@item.MaGiamGia"
+                           class="btn btn-sm btn-danger"
+                           onclick="return confirm('Bạn chắc chắn muốn xóa mã này?')">
+                            <i class="fa fa-trash-alt"></i>
+                        </a>
+                    </div>
+                </td>
+            </tr>
+                        }
+        </tbody>
+    </table>
+</div>

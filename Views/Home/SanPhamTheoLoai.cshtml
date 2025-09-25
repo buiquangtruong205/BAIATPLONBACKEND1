@@ -1,0 +1,32 @@
+﻿@model List<QuanLyBanPhuKienDienThoai.Models.SanPham>
+
+@if (Model != null && Model.Any())
+{
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+        @foreach (var sanPham in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0">
+                    <img src="@(sanPham.AnhDaiDien ?? "/images/default.png")" class="card-img-top p-3" alt="@sanPham.TenSp" style="height: 200px; object-fit: contain;">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">@sanPham.TenSp</h5>
+                        <p class="card-text text-danger fw-bold">@sanPham.Gia.ToString("N0") VNĐ</p>
+
+                        <form asp-controller="GioHang" asp-action="ThemVaoGio" method="post" class="mt-auto">
+                            <input type="hidden" name="maSp" value="@sanPham.MaSp" />
+                            <input type="hidden" name="soLuong" value="1" />
+                            <button type="submit" class="btn btn-success w-100">
+                                <i class="fas fa-cart-plus me-1"></i> Thêm vào giỏ
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-warning text-center">Không có sản phẩm để hiển thị.</div>
+}

@@ -1,0 +1,56 @@
+﻿@model List<QuanLyBanPhuKienDienThoai.Models.GioHangItem>
+
+@{
+    ViewData["Title"] = "Giỏ hàng";
+}
+
+@if (Model.Any())
+{
+    <form asp-controller="GioHang" asp-action="CapNhatGio" method="post">
+        <table class="table table-bordered align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>Ảnh</th>
+                    <th>Sản phẩm</th>
+                    <th>Giá</th>
+                    <th style="width:120px">Số lượng</th>
+                    <th>Thành tiền</th>
+                    <th>Xóa</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (int i = 0; i < Model.Count; i++)
+                {
+                    <tr>
+                        <td><img src="@Model[i].AnhDaiDien" style="width: 60px; height: 60px; object-fit: contain;" /></td>
+                        <td>@Model[i].TenSp</td>
+                        <td>@Model[i].Gia.ToString("N0") VNĐ</td>
+                        <td>
+                            <input type="number" name="SoLuong[@i]" value="@Model[i].SoLuong" min="1" class="form-control" />
+                            <input type="hidden" name="MaSp[@i]" value="@Model[i].MaSp" />
+                        </td>
+                        <td class="text-danger fw-bold">@Model[i].ThanhTien.ToString("N0") VNĐ</td>
+                        <td>
+                            <a asp-action="XoaSanPham" asp-route-maSp="@Model[i].MaSp" class="btn btn-sm btn-outline-danger">X</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <div class="d-flex justify-content-between align-items-center">
+            <div class="fw-bold">
+                Tổng cộng: @Model.Sum(x => x.ThanhTien).ToString("N0") VNĐ
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-warning">Cập nhật giỏ</button>
+                <a asp-controller="GioHang" asp-action="DatHang" class="btn btn-primary">Đặt hàng</a>
+            </div>
+        </div>
+    </form>
+}
+else
+{
+    <div class="alert alert-info">Giỏ hàng của bạn đang trống.</div>
+}

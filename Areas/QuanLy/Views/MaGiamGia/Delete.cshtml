@@ -1,0 +1,21 @@
+﻿@model QuanLyBanPhuKienDienThoai.Models.MaGiamGium
+@{
+    ViewData["Title"] = "Xóa mã giảm giá";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<h4>Bạn có chắc chắn muốn xóa mã giảm giá này?</h4>
+<div class="mb-3">
+    <strong>Mã:</strong> @Model.MaGiamGia<br />
+    <strong>Tên mã:</strong> @Model.TenMaGiamGia<br />
+    <strong>Loại:</strong> @(Model.LoaiGiamGia == "PhanTram" ? "Phần trăm" : "Tiền mặt")<br />
+    <strong>Giá trị:</strong> @Model.GiaTriGiam.ToString("N0") @(Model.LoaiGiamGia == "PhanTram" ? "%" : "VNĐ")<br />
+    <strong>Hiệu lực:</strong> @Model.NgayBatDau.ToString("dd/MM/yyyy") - @Model.NgayKetThuc.ToString("dd/MM/yyyy")<br />
+</div>
+
+<form asp-action="DeleteConfirmed" method="post">
+    <input type="hidden" asp-for="MaGiamGia" />
+    <button type="submit" class="btn btn-danger">Xóa</button>
+    <a asp-action="Index" class="btn btn-secondary">Hủy</a>
+</form>

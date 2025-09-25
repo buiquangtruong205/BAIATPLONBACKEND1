@@ -1,0 +1,55 @@
+﻿@model List<QuanLyBanPhuKienDienThoai.Models.SanPham>
+
+@{
+    ViewData["Title"] = "Danh sách sản phẩm";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-4">
+        <i class="fa fa-th-large me-2"></i>@ViewData["Title"]
+    </h2>
+
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+        @foreach (var sp in Model)
+        {
+            <div class="col">
+                <div class="card h-100 shadow-sm border-info">
+                    <img src="@sp.AnhDaiDien" class="card-img-top" style="height: 200px; object-fit: cover;" alt="Ảnh sản phẩm" />
+
+                    <div class="card-body">
+                        <h5 class="card-title text-info">@sp.TenSp</h5>
+                        <p class="card-text small">
+                            <strong>Giá:</strong> @sp.Gia.ToString("N0") VNĐ<br />
+                            <strong>Tồn kho:</strong> @sp.SoLuongTon<br />
+                            <strong>Loại:</strong> @sp.MaLoaiNavigation?.TenLoai<br />
+                            <strong>Thương hiệu:</strong> @sp.MaThuongHieuNavigation?.TenThuongHieu
+                        </p>
+                        <p>
+                            @if (sp.TrangThai == true)
+                            {
+                                <span class="badge bg-success">Hiển thị</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Ẩn</span>
+                            }
+
+
+                        </p>
+                    </div>
+
+                    <div class="card-footer bg-white border-top-0 d-flex justify-content-between">
+                        <a class="btn btn-sm btn-outline-primary" href="@Url.Action("Edit", "Home", new { area = "QuanLy", id = sp.MaSp })">
+                            <i class="fa fa-edit"></i> Sửa
+                        </a>
+                        <form asp-action="Delete" asp-route-id="@sp.MaSp" method="post" onsubmit="return confirm('Xác nhận xóa?')">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">
+                                <i class="fa fa-trash"></i> Xóa
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

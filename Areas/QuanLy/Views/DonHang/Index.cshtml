@@ -1,0 +1,146 @@
+﻿@model List<QuanLyBanPhuKienDienThoai.Models.DonHang>
+@{
+    ViewData["Title"] = "Danh sách đơn hàng";
+
+    var donChuaHoanThanh = Model.Where(d => d.TinhTrang != "Đã hoàn thành").ToList();
+    var donDaHoanThanh = Model.Where(d => d.TinhTrang == "Đã hoàn thành").ToList();
+
+    var trangThaiList = new List<string> {
+        "Chờ xử lý",
+        "Đang chuẩn bị hàng",
+        "Đã gửi hàng",
+        "Đã giao",
+        "Đã huỷ",
+        "Đã hoàn thành"
+    };
+}
+
+<h2 class="mb-4">@ViewData["Title"]</h2>
+
+<ul class="nav nav-tabs" id="orderTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="chuaHT-tab" data-bs-toggle="tab" data-bs-target="#chuaHT" type="button" role="tab">Đơn chưa hoàn thành</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" id="daHT-tab" data-bs-toggle="tab" data-bs-target="#daHT" type="button" role="tab">Đơn đã hoàn thành</button>
+    </li>
+</ul>
+
+<div class="tab-content mt-3" id="orderTabsContent">
+
+    <div class="tab-pane fade show active" id="chuaHT" role="tabpanel">
+        @if (!donChuaHoanThanh.Any())
+        {
+            <p>Không có đơn hàng nào đang xử lý.</p>
+        }
+        else
+        {
+            @foreach (var donHang in donChuaHoanThanh)
+            {
+                <div class="card mb-4 shadow">
+                    <div class="card-header bg-warning text-dark">
+                        <strong>Đơn hàng:</strong> @donHang.MaDh |
+                        <strong>Ngày đặt:</strong> @donHang.NgayDat.ToString("dd/MM/yyyy") |
+                        <strong>Tổng tiền:</strong> @donHang.TongTien.ToString("N0") ₫
+                    </div>
+                    <div class="card-body">
+                        <h5>Thông tin người nhận:</h5>
+                        <p>
+                            <strong>Tên:</strong> @donHang.MaThongTinNhanNavigation.TenNguoiNhan <br />
+                            <strong>Địa chỉ:</strong> @donHang.MaThongTinNhanNavigation.DiaChiNhan <br />
+                            <strong>SĐT:</strong> @donHang.MaThongTinNhanNavigation.SdtNguoiNhan
+                        </p>
+
+                        <form asp-action="CapNhatTinhTrang" method="post" class="mb-3">
+                            <input type="hidden" name="maDh" value="@donHang.MaDh" />
+                            <label><strong>Tình trạng:</strong></label>
+                            <div class="input-group w-50">
+                                <select class="form-select" name="tinhTrangMoi">
+                                    @foreach (var tt in trangThaiList)
+                                    {
+                                        <option value="@tt" selected="@(tt == donHang.TinhTrang ? "selected" : null)">@tt</option>
+                                    }
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-success">Cập Nhật</button>
+                            </div>
+                        </form>
+
+                        <h5>Sản phẩm trong đơn:</h5>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Tên sản phẩm</th>
+                                    <th>Số lượng</th>
+                                    <th>Đơn giá</th>
+                                    <th>Tổng tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in donHang.ChiTietDonHangs)
+                                {
+                                    <tr>
+                                        <td>@item.MaSpNavigation.TenSp</td>
+                                        <td>@item.SoLuong</td>
+                                        <td>@item.DonGia.ToString("N0") ₫</td>
+                                        <td>@item.TongTien.ToString("N0") ₫</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+
+    <div class="tab-pane fade" id="daHT" role="tabpanel">
+        @if (!donDaHoanThanh.Any())
+        {
+            <p>Không có đơn hàng đã hoàn thành.</p>
+        }
+        else
+        {
+            @foreach (var donHang in donDaHoanThanh)
+            {
+                <div class="card mb-4 shadow">
+                    <div class="card-header bg-success text-white">
+                        <strong>Đơn hàng:</strong> @donHang.MaDh |
+                        <strong>Ngày đặt:</strong> @donHang.NgayDat.ToString("dd/MM/yyyy") |
+                        <strong>Tổng tiền:</strong> @donHang.TongTien.ToString("N0") ₫
+                    </div>
+                    <div class="card-body">
+                        <h5>Thông tin người nhận:</h5>
+                        <p>
+                            <strong>Tên:</strong> @donHang.MaThongTinNhanNavigation.TenNguoiNhan <br />
+                            <strong>Địa chỉ:</strong> @donHang.MaThongTinNhanNavigation.DiaChiNhan <br />
+                            <strong>SĐT:</strong> @donHang.MaThongTinNhanNavigation.SdtNguoiNhan
+                        </p>
+
+                        <h5>Sản phẩm trong đơn:</h5>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Tên sản phẩm</th>
+                                    <th>Số lượng</th>
+                                    <th>Đơn giá</th>
+                                    <th>Tổng tiền</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in donHang.ChiTietDonHangs)
+                                {
+                                    <tr>
+                                        <td>@item.MaSpNavigation.TenSp</td>
+                                        <td>@item.SoLuong</td>
+                                        <td>@item.DonGia.ToString("N0") ₫</td>
+                                        <td>@item.TongTien.ToString("N0") ₫</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>

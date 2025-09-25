@@ -1,0 +1,48 @@
+﻿@model QuanLyBanPhuKienDienThoai.Models.DanhGia
+
+@{
+    ViewData["Title"] = "Gửi đánh giá sản phẩm";
+}
+
+@if (ViewBag.Loi != null)
+{
+    <div class="alert alert-danger">@ViewBag.Loi</div>
+}
+
+@if (!ViewData.ModelState.IsValid)
+{
+    <div class="alert alert-danger">
+        <ul>
+            @foreach (var modelState in ViewData.ModelState.Values)
+            {
+                foreach (var error in modelState.Errors)
+                {
+                    <li>@error.ErrorMessage</li>
+                }
+            }
+        </ul>
+    </div>
+}
+
+@using (Html.BeginForm("Create", "DanhGia", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    @Html.HiddenFor(m => m.MaLh)
+    @Html.HiddenFor(m => m.MaKh)
+    @Html.HiddenFor(m => m.MaSp)
+
+    <div class="form-group">
+        <label>Số sao (1-5):</label>
+        @Html.TextBoxFor(m => m.SoSao, new { @class = "form-control", type = "number", min = 1, max = 5 })
+        @Html.ValidationMessageFor(m => m.SoSao, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label>Nội dung đánh giá:</label>
+        @Html.TextAreaFor(m => m.NoiDung, new { @class = "form-control", rows = 4 })
+        @Html.ValidationMessageFor(m => m.NoiDung, "", new { @class = "text-danger" })
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-2">Gửi đánh giá</button>
+}

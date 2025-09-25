@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+@if (TempData["Loi"] != null)
+{
+    <div class="alert alert-warning text-center">@TempData["Loi"]</div>
+}
+
+<h2 class="text-center mb-4">Đăng nhập</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger text-center">@ViewBag.Error</div>
+}
+
+<form asp-action="Login" method="post" class="mx-auto border p-4 shadow-sm rounded bg-light" style="max-width: 400px;">
+    <div class="mb-3">
+        <label for="TenDangNhap" class="form-label">Tên đăng nhập</label>
+        <input type="text" name="TenDangNhap" id="TenDangNhap" class="form-control" required />
+    </div>
+
+    <div class="mb-3">
+        <label for="MatKhau" class="form-label">Mật khẩu</label>
+        <input type="password" name="MatKhau" id="MatKhau" class="form-control" required />
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100 mb-3">Đăng nhập</button>
+
+    <p class="text-center">
+        Nếu bạn chưa có tài khoản, hãy <a asp-action="Register">đăng ký ngay</a>.
+    </p>
+</form>
